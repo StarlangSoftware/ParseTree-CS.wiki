@@ -3,49 +3,49 @@
 
 ## TreeBank
 
-Kaydedilmiş ParseTreelerden oluşan bir TreeBank'ı belirli bir klasörden yüklemek için
+To load a TreeBank composed of saved ParseTrees from a folder:
 
 	TreeBank(string folder)
 
-bir klasördeki ağaçlardan ismi belirli bir örüntüye sahip ağaçları yüklemek için
+To load trees with a specified pattern from a folder of trees: 
 
 	TreeBank(string folder, string pattern)
 	
-bir klasördeki ağaçlardan ismi belirli bir örüntüye sahip ve numaraları da belirli bir aralıkta olanları yüklemek için ise
+To load trees with a specified pattern and within a specified range of numbers from a folder of trees:
 
 	TreeBank(string folder, string pattern, int from, int to)
 	
-kullanılır. Örneğin
+the line above is used. For example,
 
 	a = TreeBank("/mypath");
 
-o anda bulunan klasörün altındaki "mypath" klasörünün altındaki ağaçları yüklemek için kullanılır. Aynı klasörün altındaki sadece "train" uzantılı ağaçlar yüklenecekse, 
+the line below is used to load trees under the folder "mypath" which is under the current folder. If only the trees with ".train" extension under the same folder are to be loaded:
 
 	a = TreeBank("/mypath", ".train");
 
-bu ağaçlardan sadece 1 ile 500 arasındaki ağaçlar yüklenecekse de
+If among those trees, only the ones between 1 and 500 are to be loaded:
 
 	a = TreeBank("/mypath", ".train", 1, 500);
 
-kullanılır.
+the line below is used. 
 
-TreeBank yüklendikten sonra ağaçlar üstünde gezmek için ise,
+To iterate over the trees after the TreeBank is loaded:
 
 	for (int i = 0; i < a.size(); i++){
 		ParseTree p = a.Get(i);
 	}
 	
-gibi bir kod kullanılabilir.
+a block of code like this can be useful.
 
 ## ParseTree
 
-Kaydedilmiş bir ParseTree'yi yüklemek için
+To load a saved ParseTree:
 
 	ParseTree(string fileName)
 	
-kullanılır. Genel olarak tek tek ParseTree yüklemek yerine yukarıda anlatıldığı gibi bir TreeBank yüklemek daha mantıklıdır.
+is used. Usually it is more useful to load a TreeBank as explained above than loading the ParseTree one by one.
 
-Bir ParseTree'nin düğüm sayısını
+To find the node number of a ParseTree:
 
 	int NodeCount()
 	
@@ -53,11 +53,11 @@ yaprak sayısını
 
 	int LeafCount()
 	
-içinde yer alan kelime sayısını da
+leaf number of a ParseTree:
 
 	int WordCount(bool excludeStopWords)
 	
-metodları ile bulabiliriz.
+above methods can be used.
 
 ## Cite
 If you use this resource on your research, please cite the following paper: 
